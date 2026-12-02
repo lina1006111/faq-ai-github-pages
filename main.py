@@ -86,8 +86,8 @@ h1{{font-size:clamp(28px,5vw,40px);margin:0}}header p{{margin:8px 0 0;color:#e3e
 .q{{font-weight:700;color:#1b4f88;margin:0 0 8px}}.answer{{margin:0;white-space:pre-wrap}}
 small,.muted{{color:#627086}}code{{background:#e7edf8;padding:2px 6px;border-radius:4px}}a{{color:#1455a2}}
 </style></head><body><main>
-<header><h1>AI FAQ Assistant</h1><p>Python × Groq LLM × GitHub Actions × GitHub Pages</p></header>
-<section><h2>1. 做了什麼</h2><p>使用 Python 呼叫雲端大型語言模型，根據常見問題知識庫，生成客服問題的繁體中文回答。下列回答在部署時由 AI 自動產生。</p></section>
+<header><h1>AI FAQ Assistant</h1><p>Python × Groq LLM × Streaming × GitHub Actions × GitHub Pages</p></header>
+<section><h2>1. 做了什麼</h2><p>使用 Python 呼叫雲端大型語言模型，根據常見問題知識庫，生成客服問題的繁體中文回答。本專案使用 Streaming（串流輸出）技術，透過 stream=True 逐步接收 AI 生成的文字片段，即時輸出至終端機，最後整合成完整回答。下列回答在部署時由 AI 自動產生。</p></section>
 <section><h2>2. 怎麼執行</h2><p>設定 <code>GROQ_API_KEY</code> 環境變數，再執行 <code>uv run python main.py</code>。每次推送到 GitHub main 分支，GitHub Actions 會重新執行並部署網站。</p></section>
 <section><h2>3. 執行結果</h2>{cards}<p class="muted">生成時間：{date} ｜ 模型：{html.escape(MODEL)}</p></section>
 <section><h2>4. AI 使用說明</h2><p>使用 AI 協助規劃程式架構、撰寫 Python 與網頁初稿、解釋 GitHub Actions。專案使用 Groq 的 LLM API 生成 FAQ 答案，並以自訂 FAQ 資料、提示詞和錯誤處理限制回答內容。實際修改與驗證方式請參閱 GitHub README。</p></section>
