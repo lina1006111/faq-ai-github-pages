@@ -7,7 +7,7 @@
 - 向 LLM 提供 FAQ 參考答案，生成 4 題繁體中文回答。
 - 輸出 `public/results.json` 及 `public/index.html`。
 - 推送 `main` 分支後，GitHub Actions 自動執行 Python 並部署 Pages。
-- - 使用 Streaming（串流輸出）技術，透過 `stream=True` 啟用串流模式，即時接收並輸出 LLM 生成的文字片段，再整合成完整 FAQ 回答。
+- 使用 Streaming（串流輸出）技術，透過 `stream=True` 啟用串流模式，即時接收並輸出 LLM 生成的文字片段，再整合成完整 FAQ 回答。
 - **注意：GitHub Pages 是靜態結果展示，非即時聊天網站。**
 
 ## 2. 本機執行
