@@ -52,7 +52,7 @@ def ask_llm(question: str) -> str:
         ],
         temperature=0.2
     )
-         answer = ""
+    answer = ""
     for chunk in response:
         if chunk.choices:
             content = chunk.choices[0].delta.content or ""
