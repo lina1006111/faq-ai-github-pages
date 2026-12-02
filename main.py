@@ -34,6 +34,7 @@ def ask_llm(question: str) -> str:
 
     response = client.chat.completions.create(
         model=MODEL,
+        stream=True,
         messages=[
             {
                 "role": "system",
@@ -52,7 +53,16 @@ def ask_llm(question: str) -> str:
         temperature=0.2
     )
 
-    return response.choices[0].message.content.strip()
+       answer = ""
+
+    for chunk in response:
+        if chunk.choices:
+            content = chunk.choices[0].delta.content or ""
+            print(content, end="", flush=True)
+            answer += content
+
+    print()
+    return answer.strip()
 
 
 
