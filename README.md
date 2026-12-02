@@ -84,11 +84,20 @@ README.md
 
 ```
 
-## 7. 交作業前檢查
-- [ ] GitHub Repo URL（貼到 iLearn）
-- [ ] Pages URL（貼到 iLearn）
-- [ ] 至少 5 次**實際** commit
-- [ ] Actions 執行成功（綠勾）
-- [ ] Pages 四頁內容完整（本站使用四個區塊）
-- [ ] AI 使用說明已依實際操作修訂
-- [ ] 沒有上傳任何真實 API Key 或 `.env`
+## LLM 核心技術：Streaming（串流輸出）
+
+本專案使用 Groq Python SDK，透過 `stream=True` 啟用 LLM 串流輸出功能。
+
+### 技術實作方式
+
+- 使用 `stream=True` 啟用串流模式。
+- 使用 `for chunk in response` 逐步接收模型生成的文字片段。
+- 使用 `chunk.choices[0].delta.content` 取得串流文字。
+- 使用 `print(content, end="", flush=True)` 即時輸出生成內容。
+- 將文字片段累積成完整回答，產生 FAQ 網頁。
+
+### AI 使用與驗證說明
+
+使用 ChatGPT 協助修改 Streaming 程式碼及排除 Python 縮排錯誤，並透過 GitHub Actions 重新執行程式與自動部署，確認 workflow 成功執行。
+
+本專案使用 Streaming 技術，符合課程 W6 核心技術要求。
