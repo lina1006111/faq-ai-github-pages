@@ -7,6 +7,7 @@
 - 向 LLM 提供 FAQ 參考答案，生成 4 題繁體中文回答。
 - 輸出 `public/results.json` 及 `public/index.html`。
 - 推送 `main` 分支後，GitHub Actions 自動執行 Python 並部署 Pages。
+- - 使用 Streaming（串流輸出）技術，透過 `stream=True` 啟用串流模式，即時接收並輸出 LLM 生成的文字片段，再整合成完整 FAQ 回答。
 - **注意：GitHub Pages 是靜態結果展示，非即時聊天網站。**
 
 ## 2. 本機執行
@@ -45,6 +46,13 @@
 - **使用工具：**
 ChatGPT：協助規劃專案架構、撰寫 Python 程式、建立 GitHub Actions workflow，以及排除執行錯誤。
 Groq API：使用 openai/gpt-oss-20b 模型產生繁體中文 FAQ 回答。
+6. 使用 `stream=True` 啟用 Groq LLM 的 Streaming 功能。
+
+7. 使用 `for chunk in response` 逐步接收模型生成的文字片段，並透過 `delta.content` 取得回答內容。
+
+8. 使用 `flush=True` 即時輸出串流文字，並將文字片段整合成完整答案。
+
+9. 修正新增串流程式碼時發生的 Python 縮排錯誤，並重新執行 GitHub Actions，確認 workflow #17 成功執行。
 
 - **使用位置：**
 main.py：LLM API 呼叫、提示詞設計及 FAQ 回答產生。render()：將 FAQ 問答結果轉換為 HTML 網頁。
@@ -63,6 +71,12 @@ main.py：LLM API 呼叫、提示詞設計及 FAQ 回答產生。render()：將 
 確認 GitHub Actions 顯示綠色勾勾。
 確認 GitHub Pages 成功部署，網頁可正常開啟。
 確認網站有「做了什麼」、「怎麼執行」、「執行結果」及「AI 使用說明」四個區塊。
+**Streaming 補充驗證：2026 年 12 月 2 日**
+
+- 完成 Streaming 核心技術實作。
+- 修正 Python IndentationError。
+- GitHub Actions #17 執行成功（綠色勾勾）。
+- 確認修改後的程式通過自動部署流程。
 
 
 
@@ -81,7 +95,42 @@ README.md
 .github/
     workflows/
         deploy.yml
+## 8. W6 核心技術：Streaming（串流輸出）
 
+### 技術目的
+
+透過 Streaming 技術逐步接收大型語言模型生成的文字，而非等待完整回答生成後才一次取得結果。
+
+### 核心程式碼
+
+```python
+response = client.chat.completions.create(
+    model=MODEL,
+    stream=True,
+    messages=messages
+)
+```
+
+串流資料接收方式：
+
+```python
+answer = ""
+
+for chunk in response:
+    if chunk.choices:
+        content = chunk.choices[0].delta.content or ""
+        print(content, end="", flush=True)
+        answer += content
+
+print()
+return answer.strip()
+```
+
+### 執行流程
+
+FAQ 問題輸入 → Groq LLM → Streaming 串流輸出 → 累積完整回答 → 產生 JSON 與 HTML → GitHub Actions 自動部署。
+
+本專案在 Python 執行階段使用 Streaming 技術，GitHub Pages 則負責靜態展示生成完成的結果，符合課程 W6 核心技術要求。
 ```
 
 ## LLM 核心技術：Streaming（串流輸出）
