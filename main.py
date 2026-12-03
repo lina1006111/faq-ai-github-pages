@@ -552,17 +552,13 @@ def main():
         model_name=EMBED_MODEL
     )
 
-       documents = [
+    documents = [
         item["question"] + " " + item["answer"]
         for item in FAQ
     ]
 
     vectors = np.array(
         list(embedder.passage_embed(documents))
-    )
-
-    vectors = np.array(
-        list(embedder.embed(documents))
     )
 
     results = []
