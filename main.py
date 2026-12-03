@@ -16,7 +16,7 @@ OUT = ROOT / "public"
 load_dotenv(ROOT / ".env")
 
 MODEL = "openai/gpt-oss-20b"
-EMBED_MODEL = "intfloat/multilingual-e5-small"
+EMBED_MODEL = "BAAI/bge-small-zh-v1.5"
 
 FAQ = [
     {
@@ -49,7 +49,7 @@ QUESTIONS = [
 
 def search_faq(question, embedder, vectors):
     query_vector = np.array(
-        list(embedder.embed(["query: " + question]))[0]
+        list(embedder.query_embed(question))[0]
     )
 
     scores = (
@@ -493,7 +493,7 @@ __CARDS__
 
 <p>生成時間：__TIME__</p>
 <p>LLM：openai/gpt-oss-20b</p>
-<p>Embedding：intfloat/multilingual-e5-small</p>
+<p>Embedding：BAAI/bge-small-zh-v1.5</p>
 
 <p>
 <a href="results.json">查看完整 JSON 執行結果</a>
@@ -552,11 +552,14 @@ def main():
         model_name=EMBED_MODEL
     )
 
-    documents = [
-        "passage: " + item["question"]
-        + " " + item["answer"]
+       documents = [
+        item["question"] + " " + item["answer"]
         for item in FAQ
     ]
+
+    vectors = np.array(
+        list(embedder.passage_embed(documents))
+    )
 
     vectors = np.array(
         list(embedder.embed(documents))
